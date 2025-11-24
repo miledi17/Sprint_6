@@ -2,7 +2,6 @@ import allure # импорировали библиотеку
 import pytest
 from pages.main_page import MainPage
 
-
 class TestFAQ:
 
     @pytest.mark.parametrize("question_index, expected_answer", [
@@ -20,7 +19,7 @@ class TestFAQ:
     def test_faq_answers(self, driver, question_index, expected_answer):
         self.main_page = MainPage(driver)
         # Прокрутка до конца страницы
-        driver.execute_script("window.scrollTo(0, document.body.scrollHeight);")
+        self.main_page.scroll_to_end_page()
 
         """Проверяет, что при нажатии на вопрос открывается соответствующий текст."""
         self.main_page.click_faq_question(question_index)
