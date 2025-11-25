@@ -27,20 +27,3 @@ class MainPage(BasePage):
     def click_yandex_logo(self):
         """Кликает на логотип Яндекса."""
         self.click(MPL.YANDEX_LOGO)
-
-    @allure.step('Прокрутка до конца страницы.')
-    def scroll_to_end_page(self):
-        """Прокручивает до конца страницы."""
-        self.driver.execute_script("window.scrollTo(0, document.body.scrollHeight);")
-    
-    @allure.step('Получение текущего адреса страницы.')
-    def get_current_url(self):
-        return self.driver.current_url
-    
-    @allure.step('Ожидание драйвера.')
-    def wait_driver_until(self, action):
-        WebDriverWait(self.driver, 10).until(action)
-
-    @allure.step('Переключение окна по индексу.')
-    def switch_to_window_by_index(self, index):
-        self.driver.switch_to.window(self.driver.window_handles[index])

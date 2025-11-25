@@ -19,6 +19,9 @@ class TestMainPage:
         """Проверяет, что при нажатии на логотип Яндекса, в новом окне через редирект откроется главная страница Дзена."""
         self.main_page.click_yandex_logo()
         self.main_page.wait_driver_until(EC.number_of_windows_to_be(2))
+        # проверяем кол-во открытых вкладок
+        windowHandles = self.main_page.get_window_handles();
+        assert windowHandles == 2, "Не произошло открытие вкладки Дзена"
         # Переключиться на новую вкладку
         self.main_page.switch_to_window_by_index(1)
         # Явное ожидание загрузки страницы
